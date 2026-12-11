@@ -1,50 +1,58 @@
-CATAT KAS — SISTEM PENCATATAN ARUS KAS UMKM
-============================================
-Versi lokal: PHP 8.x (mysqli), MySQL/MariaDB, HTML5, CSS, Bootstrap 5.3.8.
-Tidak memerlukan hosting, domain publik, Composer, atau login.
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-CARA MENJALANKAN
-1. Ekstrak ZIP. Letakkan folder catatkas di C:\laragon\www\ sehingga
-   file utama berada di C:\laragon\www\catatkas\index.php.
-2. Buka Laragon. Klik Start All untuk menjalankan web server dan MySQL.
-3. Buka Database (HeidiSQL). Hubungkan ke database lokal. Konfigurasi
-   default yang diasumsikan: host 127.0.0.1, user root, password kosong,
-   port 3306. Jika berbeda, sesuaikan pengaturan di awal index.php.
-4. Buka database.sql dengan editor teks, salin seluruh isinya ke tab Query
-   di HeidiSQL, lalu jalankan seluruh query (F9). Refresh daftar database.
-   Alternatif: import database.sql melalui phpMyAdmin.
-5. Reload web server Laragon agar Auto Virtual Hosts mendeteksi folder.
-6. Buka http://catatkas.test atau http://localhost/catatkas/.
-   Jika Laragon memaksa HTTPS, gunakan https://catatkas.test.
-7. Data awal kosong. Mulai mengisi transaksi dari form di halaman web.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-SKENARIO DEMONSTRASI (gunakan database yang masih kosong)
-- Tambahkan Modal awal: Pemasukan, 1000000.
-- Tambahkan Beli stok barang: Pengeluaran, 450000.
-- Tambahkan Penjualan harian: Pemasukan, 500000.
-- Harapan: total pemasukan Rp1.500.000, pengeluaran Rp450.000,
-  saldo Rp1.050.000. Tanggal boleh dipilih sendiri.
-- Refresh halaman: tidak ada transaksi ganda.
-- Coba hapus Beli stok barang lalu pilih Batal: data tetap ada.
-- Hapus Beli stok barang dan konfirmasi: saldo menjadi Rp1.500.000.
-- Coba nominal 0 atau negatif: harus ditolak.
-- Tutup dan buka ulang halaman: transaksi tersimpan di database.
+## About Laravel
 
-STRUKTUR
-index.php    : koneksi, fungsi PHP, proses tambah/hapus, SELECT SUM,
-               dashboard HTML, CSS, dan konfirmasi hapus JavaScript.
-database.sql : pembuatan database dan tabel (tanpa data contoh).
-README.txt   : panduan ini.
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-CATATAN
-- Bootstrap dimuat melalui CDN; jika internet mati, CSS internal menjaga
-  tampilan inti dan seluruh operasi PHP/MySQL tetap dapat digunakan.
-- Saldo kas = total pemasukan - pengeluaran; bukan laba bersih akuntansi.
-- Tidak ada fitur edit sesuai spesifikasi. Koreksi dengan hapus dan input ulang.
-- Query mutasi memakai prepared statement, validasi, POST, CSRF token,
-  serta Post/Redirect/Get. Output teks di-escape dengan htmlspecialchars.
-- Versi ini untuk demo lokal tanpa autentikasi, bukan untuk server publik.
-- Jika catatkas.test tidak terbuka, coba localhost/catatkas/. Periksa
-  Apache/Nginx, pengaturan Auto Virtual Hosts, lokasi folder, dan port.
-- Jika database belum terhubung, cek MySQL, database.sql, mysqli, user,
-  password, dan port. Rincian error ditulis ke log PHP.
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
+
+## Learning Laravel
+
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+
+## Agentic Development
+
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+
+```bash
+composer require laravel/boost --dev
+
+php artisan boost:install
+```
+
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+
+## Contributing
+
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+
+## Code of Conduct
+
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

@@ -1,0 +1,46 @@
+# Log dan file sistem
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment dan keamanan
+.env
+.env.*
+!.env.example
+/auth.json
+/storage/*.key
+
+# Database lokal
+/database/*.sqlite
+/database/*.sqlite-*
+/database/*.sqlite3
+/database/*.sqlite3-*
+
+# Dependencies
+/vendor
+/node_modules
+
+# Cache dan testing
+.phpactor.json
+.phpunit.result.cache
+/.phpunit.cache
+
+# Code editor dan IDE
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.vscode
+/.zed
+_ide_helper.php
+
+# Laravel
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/pail
+
+# Homestead
+Homestead.json
+Homestead.yaml
